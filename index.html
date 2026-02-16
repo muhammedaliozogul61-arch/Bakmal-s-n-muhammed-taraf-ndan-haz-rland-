@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Benimle Çıkar Mısın? ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff0066,#ff4e8a,#ff9a9e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  text-align:center;
+  z-index:2;
+}
+
+h1{
+  color:white;
+  font-size:45px;
+  text-shadow:0 0 20px white;
+}
+
+button{
+  padding:15px 35px;
+  font-size:22px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+  margin:15px;
+  transition:0.3s;
+}
+
+#yes{
+  background:white;
+  color:#ff0066;
+  font-weight:bold;
+  box-shadow:0 0 20px white;
+}
+
+#no{
+  background:black;
+  color:white;
+  position:absolute;
+}
+
+.heart-bg{
+  position:absolute;
+  color:white;
+  animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+  0%{ transform:translateY(-10vh); opacity:1;}
+  100%{ transform:translateY(110vh); opacity:0;}
+}
+
+.balloon{
+  position:absolute;
+  font-size:30px;
+  animation:fly 5s linear forwards;
+}
+
+@keyframes fly{
+  0%{ transform:translateY(0); opacity:1;}
+  100%{ transform:translateY(-120vh); opacity:0;}
+}
+
+.big-love{
+  position:absolute;
+  font-size:70px;
+  color:white;
+  text-shadow:0 0 30px white;
+  animation:zoom 1s ease-in-out infinite alternate;
+}
+
+@keyframes zoom{
+  from{ transform:scale(1);}
+  to{ transform:scale(1.1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Benimle çıkar mısın? ❤️</h1>
+  <button id="yes" onclick="love()">Evet</button>
+  <button id="no" onclick="moveNo()">Hayır</button>
+</div>
+
+<script>
+
+function moveNo(){
+  let btn=document.getElementById("no");
+  let x=Math.random()*(window.innerWidth-100);
+  let y=Math.random()*(window.innerHeight-50);
+  btn.style.left=x+"px";
+  btn.style.top=y+"px";
+}
+
+function love(){
+  document.body.innerHTML="";
+
+  // Büyük yazı
+  let text=document.createElement("div");
+  text.className="big-love";
+  text.innerHTML="SENİ SEVİYORUM ❤️";
+  text.style.top="40%";
+  text.style.left="50%";
+  text.style.transform="translate(-50%,-50%)";
+  document.body.appendChild(text);
+
+  // Kalpli balonlar
+  for(let i=0;i<30;i++){
+    let balloon=document.createElement("div");
+    balloon.className="balloon";
+    balloon.innerHTML="🎈❤️";
+    balloon.style.left=Math.random()*100+"vw";
+    balloon.style.top="100vh";
+    document.body.appendChild(balloon);
+  }
+}
+
+// Arka plan kalpler
+setInterval(function(){
+  let heart=document.createElement("div");
+  heart.className="heart-bg";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*40)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},8000);
+},300);
+
+</script>
+
+</body>
+</html>
